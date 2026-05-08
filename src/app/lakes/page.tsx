@@ -13,6 +13,7 @@ const typeColors = {
   volcanic: 'info',
   glacial: 'success',
   reservoir: 'default',
+  'hot spring': 'warning',
 } as const;
 
 const qualityColors = {
