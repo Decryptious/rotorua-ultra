@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 import Hero from '@/components/sections/Hero';
 import TrapVsTreasure from '@/components/sections/TrapVsTreasure';
 import useSmoothScroll from '@/hooks/useSmoothScroll';
+import { places } from '@/data/places';
 
 const Scene = dynamic(() => import('@/components/three/Scene'), {
   ssr: false,
@@ -20,6 +21,15 @@ const Scene = dynamic(() => import('@/components/three/Scene'), {
 export default function Home() {
   useSmoothScroll();
 
+  const scenePlaces = places.map(place => ({
+    name: place.name,
+    slug: place.slug,
+    lat: place.location.lat,
+    lng: place.location.lng,
+    isTrap: place.isTrap,
+    category: place.category,
+  }));
+
   return (
     <main>
       <Hero />
@@ -31,19 +41,31 @@ export default function Home() {
               Interactive 3D Basin
             </h2>
             <p className="text-white/60">
-              Explore Rotorua&apos;s lakes and geothermal areas in 3D
+              Explore Rotorua&apos;s lakes, trails and geothermal areas in 3D. Drag to rotate, scroll to zoom, hover for info!
             </p>
           </div>
-          <div className="relative w-full h-[600px] rounded-3xl overflow-hidden border border-white/10">
-            <Scene
-              places={[
-                { name: 'Te Puia', slug: 'te-puia', lat: -38.136, lng: 176.249, isTrap: false },
-                { name: 'Kuirau Park', slug: 'kuirau-park', lat: -38.143, lng: 176.251, isTrap: false },
-                { name: 'Redwoods', slug: 'redwoods', lat: -38.159, lng: 176.228, isTrap: true },
-                { name: 'Lake Rotorua', slug: 'lake-rotorua', lat: -38.08, lng: 176.25, isTrap: false },
-                { name: 'Lake Tikitapu', slug: 'lake-tikitapu', lat: -38.22, lng: 176.18, isTrap: false },
-              ]}
-            />
+          <div className="relative w-full h-[600px] rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
+            <Scene places={scenePlaces} />
+          </div>
+          
+          {/* Legend */}
+          <div className="flex flex-wrap items-center justify-center gap-6 mt-6">
+            <div className="flex items-center gap-2">
+              <div className="w-3 h-3 rounded-full bg-[#16C172]" />
+              <span className="text-white/60 text-sm">Worth Visiting</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="w-3 h-3 rounded-full bg-[#E63946]" />
+              <span className="text-white/60 text-sm">Tourist Trap</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="w-3 h-3 rounded-full bg-[#FF6B35]" />
+              <span className="text-white/60 text-sm">Geothermal</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="w-3 h-3 rounded-full bg-[#00A8E8]" />
+              <span className="text-white/60 text-sm">Lakes</span>
+            </div>
           </div>
         </div>
       </section>
