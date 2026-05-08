@@ -1,0 +1,96 @@
+'use client';
+
+import dynamic from 'next/dynamic';
+import Hero from '@/components/sections/Hero';
+import TrapVsTreasure from '@/components/sections/TrapVsTreasure';
+import useSmoothScroll from '@/hooks/useSmoothScroll';
+
+const Scene = dynamic(() => import('@/components/three/Scene'), {
+  ssr: false,
+  loading: () => (
+    <div className="w-full h-[600px] flex items-center justify-center bg-[#0a0a0a]">
+      <div className="flex flex-col items-center gap-4">
+        <div className="w-12 h-12 border-4 border-[#FF6B35] border-t-transparent rounded-full animate-spin" />
+        <p className="text-white/60">Loading 3D Experience...</p>
+      </div>
+    </div>
+  ),
+});
+
+export default function Home() {
+  useSmoothScroll();
+
+  return (
+    <main>
+      <Hero />
+
+      <section className="relative py-12 px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-8">
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">
+              Interactive 3D Basin
+            </h2>
+            <p className="text-white/60">
+              Explore Rotorua&apos;s lakes and geothermal areas in 3D
+            </p>
+          </div>
+          <div className="relative w-full h-[600px] rounded-3xl overflow-hidden border border-white/10">
+            <Scene
+              places={[
+                { name: 'Te Puia', slug: 'te-puia', lat: -38.136, lng: 176.249, isTrap: false },
+                { name: 'Kuirau Park', slug: 'kuirau-park', lat: -38.143, lng: 176.251, isTrap: false },
+                { name: 'Redwoods', slug: 'redwoods', lat: -38.159, lng: 176.228, isTrap: true },
+                { name: 'Lake Rotorua', slug: 'lake-rotorua', lat: -38.08, lng: 176.25, isTrap: false },
+                { name: 'Lake Tikitapu', slug: 'lake-tikitapu', lat: -38.22, lng: 176.18, isTrap: false },
+              ]}
+            />
+          </div>
+        </div>
+      </section>
+
+      <TrapVsTreasure />
+
+      <section className="py-24 px-6 bg-gradient-to-b from-[#0a0a0a] to-[#1A1A2E]">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+            Ready to Explore?
+          </h2>
+          <p className="text-xl text-white/60 mb-8">
+            Get the honest guide to Rotorua&apos;s best experiences—no fluff, just truth.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a
+              href="#map"
+              className="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-[#FF6B35] to-[#FF8F65] text-white font-medium rounded-xl hover:shadow-lg hover:shadow-[#FF6B35]/25 transition-all duration-300"
+            >
+              Explore the Map
+            </a>
+            <a
+              href="/places"
+              className="inline-flex items-center justify-center px-8 py-4 bg-white/10 border border-white/20 text-white font-medium rounded-xl hover:bg-white/20 transition-all duration-300"
+            >
+              Browse All Places
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <footer className="py-12 px-6 border-t border-white/5">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="flex items-center gap-3">
+              <span className="text-2xl">🌋</span>
+              <div>
+                <span className="text-lg font-bold text-white">Rotorua</span>
+                <span className="text-[#FF6B35] text-sm ml-1">Ultra</span>
+              </div>
+            </div>
+            <p className="text-white/40 text-sm">
+              Built with care by Te Mana. No ads, just honest guides.
+            </p>
+          </div>
+        </div>
+      </footer>
+    </main>
+  );
+}
